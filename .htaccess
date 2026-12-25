@@ -43,7 +43,7 @@ ErrorDocument 404 /index.php
   AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/xml application/javascript text/javascript application/json image/svg+xml
 </IfModule>
 
-# Caching: CSS/JS/images carry ?v=<file time>, so they can be cached for a long time
+# Caching: CSS/JS/images carry ?v=<content hash>, so they can be cached for a long time
 <IfModule mod_expires.c>
   ExpiresActive On
   ExpiresByType text/css "access plus 1 year"

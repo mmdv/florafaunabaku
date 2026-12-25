@@ -40,11 +40,20 @@ function lang_url(string $code): string
     return url($route, $code);
 }
 
+/**
+ * Versioned asset URL: assets/css/base.css?v=<content hash>.
+ * The hash comes from the file's bytes, not its modified time, so it changes
+ * only when the file does — a git redeploy that touches every file keeps
+ * browser caches of unchanged CSS/JS/images valid.
+ */
 function asset(string $path): string
 {
-    $file = ROOT . '/assets/' . $path;
-    $v = is_file($file) ? '?v=' . filemtime($file) : '';
-    return BASE_URL . 'assets/' . $path . $v;
+    static $versions = [];
+    if (!array_key_exists($path, $versions)) {
+        $file = ROOT . '/assets/' . $path;
+        $versions[$path] = is_file($file) ? '?v=' . substr(md5_file($file), 0, 10) : '';
+    }
+    return BASE_URL . 'assets/' . $path . $versions[$path];
 }
 
 /** All catalog products (slug => data). Images missing on disk become null → placeholder. */
