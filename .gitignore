@@ -1,0 +1,6 @@
+# macOS
+.DS_Store
+__MACOSX/
+
+# Local Claude Code settings (machine-specific)
+.claude/settings.local.json

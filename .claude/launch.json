@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "flora-php", "runtimeExecutable": "/Users/arifmammadov/.config/herd-lite/bin/php", "runtimeArgs": ["-S", "localhost:5173", "router.php"], "port": 5173 }
+  ]
+}

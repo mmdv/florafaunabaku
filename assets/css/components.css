@@ -1,0 +1,60 @@
+/* Shared components used across pages (cards, sections, prose, CTA band) */
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
+
+/* ---------- Sections ---------- */
+.section { padding-block: var(--s-8); }
+.section--tint { background: var(--surface-2); }
+.section__head { display: grid; gap: var(--s-2); margin-bottom: var(--s-6); max-width: 680px; }
+.section__head h2 { font-size: var(--fs-xl); }
+.section__head p { color: var(--muted); }
+.section__head p strong { color: var(--green-900); }
+.section__head--row { max-width: none; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--s-4); }
+.section__head--row > div { display: grid; gap: var(--s-2); }
+@media (min-width: 960px) { .section { padding-block: var(--s-9); } }
+
+.link-arrow { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-head); font-weight: 500; font-size: var(--fs-sm); color: var(--green-700); }
+.link-arrow svg { width: 18px; height: 18px; transition: transform .2s var(--ease); }
+.link-arrow:hover svg { transform: translateX(3px); }
+
+/* ---------- Prose ---------- */
+.prose { max-width: 68ch; color: var(--ink-2); font-size: var(--fs-base); line-height: 1.75; }
+.prose p + p, .prose p + h3, .prose h3 + p { margin-top: var(--s-3); }
+.prose h3 { margin-top: var(--s-6); font-size: var(--fs-md); }
+.prose__lead { font-size: var(--fs-md); color: var(--ink); line-height: 1.7; }
+.prose__lead + h3 { margin-top: var(--s-6); }
+.prose strong { color: var(--green-900); }
+.prose ul { margin-top: var(--s-3); padding-left: 1.25em; display: grid; gap: 6px; }
+.prose li::marker { color: var(--pink-500); }
+
+/* ---------- CTA band ---------- */
+.cta-band { padding-block: var(--s-7); background: linear-gradient(120deg, var(--green-800) 0%, var(--green-700) 60%, #2b6b52 100%); color: #fff; position: relative; overflow: hidden; }
+.cta-band::after { content: ""; position: absolute; left: -80px; bottom: -160px; width: 360px; height: 360px; border-radius: 50%; background: radial-gradient(closest-side, rgba(224, 135, 163, .28), transparent); }
+.cta-band__inner { position: relative; z-index: 1; display: grid; gap: var(--s-5); align-items: center; }
+.cta-band h2 { color: #fff; font-size: var(--fs-xl); }
+.cta-band p { margin-top: var(--s-2); color: var(--green-200); max-width: 52ch; }
+.cta-band__actions { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+.btn--outline-light { border: 1.5px solid rgba(255, 255, 255, .4); color: #fff; }
+.btn--outline-light:hover { border-color: #fff; background: rgba(255, 255, 255, .08); }
+@media (min-width: 900px) { .cta-band__inner { grid-template-columns: 1fr auto; } }
+
+/* ---------- Search field + filter chips ---------- */
+.search { position: relative; display: block; max-width: 420px; }
+.search svg { position: absolute; left: 16px; top: 50%; width: 20px; height: 20px; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+.search input {
+  width: 100%; height: 50px; padding: 0 var(--s-4) 0 48px; border-radius: var(--radius-pill);
+  border: 1.5px solid var(--line-strong); background: var(--surface); font: inherit; color: var(--ink);
+  transition: border-color .2s, box-shadow .2s;
+}
+.search input::placeholder { color: #8c968f; }
+.search input:focus { outline: none; border-color: var(--green-600); box-shadow: 0 0 0 4px var(--green-100); }
+
+.filters { display: flex; gap: var(--s-2); overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--gutter) * -1); padding: 2px var(--gutter); }
+.filters::-webkit-scrollbar { display: none; }
+.filter {
+  flex: none; height: 40px; padding: 0 var(--s-4); border-radius: var(--radius-pill);
+  border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink-2);
+  font-size: var(--fs-sm); font-weight: 500; transition: all .2s var(--ease);
+}
+.filter:hover { border-color: var(--green-600); color: var(--green-900); }
+.filter.is-active { background: var(--green-900); border-color: var(--green-900); color: #fff; }

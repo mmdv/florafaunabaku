@@ -1,0 +1,56 @@
+# Everything that is not a real file goes through index.php (front controller).
+Options -MultiViews -Indexes
+DirectorySlash Off
+RewriteEngine On
+
+# One address: florafaunabaku.com -> https://www.florafaunabaku.com
+# (HTTP -> HTTPS is left to the host's "Force HTTPS" setting, which knows about its CDN)
+RewriteCond %{HTTP_HOST} ^florafaunabaku\.com$ [NC]
+RewriteRule ^ https://www.florafaunabaku.com%{REQUEST_URI} [R=301,L]
+
+# Hidden files/folders (.DS_Store, .claude/, .git/ …) and archives/scripts are never public
+RewriteRule (^|/)\.(?!well-known/) - [F,L]
+RewriteRule \.(zip|tar|gz|sh|md|log|bak|sql)$ - [F,L,NC]
+
+# Internal folders and the dev router are not public
+RewriteRule ^(includes|pages|storage|scripts)(/|$) - [F,L]
+RewriteRule ^router\.php$ - [F,L]
+
+# sitemap.xml is generated from the page and product lists
+RewriteRule ^sitemap\.xml$ sitemap.php [L]
+
+# Drop trailing slash below the language root (/az/ stays, /az/elaqe/ -> /az/elaqe)
+RewriteRule ^([^/]+/.+)/$ /$1 [R=301,L]
+
+# Page files are only reachable through their clean URL
+RewriteCond %{THE_REQUEST} \s/+(az|en|ru)/.+\.php[\s?] [NC]
+RewriteRule ^ - [R=404,L]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ index.php [QSA,L]
+
+ErrorDocument 404 /index.php
+
+# Security headers
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Compression
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/xml application/javascript text/javascript application/json image/svg+xml
+</IfModule>
+
+# Caching: CSS/JS/images carry ?v=<file time>, so they can be cached for a long time
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType image/x-icon "access plus 1 month"
+</IfModule>

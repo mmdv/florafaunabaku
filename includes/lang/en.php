@@ -1,0 +1,73 @@
+<?php
+// English UI strings. Keep keys identical across lang/*.php.
+return [
+    'skip'    => 'Skip to content',
+    'address' => 'Sumgayit, 31st km of Baku–Guba road',
+    'nav' => [
+        'home'     => 'Home',
+        'about'    => 'About us',
+        'products' => 'Products',
+        'contact'  => 'Contact',
+    ],
+    'cta'   => 'Contact us',
+    'menu'  => 'Menu',
+    'close' => 'Close',
+    'lang'  => 'Language',
+    'langs' => ['az' => 'Azerbaijani', 'en' => 'English', 'ru' => 'Russian'],
+    'breadcrumb' => 'Breadcrumb',
+
+    'footer' => [
+        'tagline'      => 'Liquid and water-soluble fertilizers for healthy plant growth and higher yields.',
+        'pages'        => 'Pages',
+        'products'     => 'Products',
+        'contact'      => 'Contact',
+        'all_products' => 'All products',
+        'rights'       => 'All rights reserved',
+    ],
+
+    'cta_band' => [
+        'title' => 'Which product is right for you?',
+        'text'  => 'Talk to our agronomist — we will choose the right fertilizer and dose for your crop and soil together.',
+        'email' => 'Send an email',
+    ],
+
+    'product' => [
+        'order'          => 'Order / Get advice',
+        'how_to'         => 'How to apply',
+        'sections'       => 'Page sections',
+        'features'       => 'Features',
+        'npk'            => 'NPK content',
+        'micro'          => 'Micronutrients',
+        'nav_benefits'   => 'Benefits',
+        'nav_composition'=> 'Composition',
+        'nav_application'=> 'Application',
+        'nav_about'      => 'Details',
+        'benefits_title' => 'What %s does for your crop',
+        'comp_title'     => 'Guaranteed analysis',
+        'comp_sub'       => 'All values are given as weight percentage (% w/w).',
+        'comp_element'   => 'Element',
+        'edta_legend'    => 'fully chelated with EDTA.',
+        'ph_title'       => 'Chelate stability pH range',
+        'ph_hint'        => 'Within this range the micronutrient stays available to the plant.',
+        'app_title'      => 'Dose and application by crop',
+        'search_label'   => 'Search crop',
+        'search_ph'      => 'Search your crop, e.g. Tomato',
+        'filter_label'   => 'Crop group',
+        'filter_all'     => 'All',
+        'dose'           => 'Dose / 100 L water',
+        'count'          => 'Applications',
+        'not_found'      => '<strong>This crop is not listed.</strong> Contact our agronomist and we will recommend a dose for it.',
+        'about_title'    => 'About %s',
+        'read_more'      => 'Read more',
+        'read_less'      => 'Show less',
+        'related_eyebrow'=> 'Other products',
+        'related_title'  => 'You may also like',
+        'details'        => 'Details',
+    ],
+
+    'not_found' => [
+        'title' => 'Page not found',
+        'text'  => 'The page you are looking for does not exist or is still being prepared.',
+        'back'  => 'Back to products',
+    ],
+];

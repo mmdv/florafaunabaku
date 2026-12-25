@@ -1,0 +1,73 @@
+<?php
+// Azerbaijani UI strings. Keep keys identical across lang/*.php.
+return [
+    'skip'    => 'Əsas məzmuna keç',
+    'address' => 'Sumqayıt şəhəri, Bakı–Quba yolunun 31-ci km-i',
+    'nav' => [
+        'home'     => 'Ana Səhifə',
+        'about'    => 'Haqqımızda',
+        'products' => 'Məhsullar',
+        'contact'  => 'Əlaqə',
+    ],
+    'cta'   => 'Bizimlə əlaqə',
+    'menu'  => 'Menyu',
+    'close' => 'Bağla',
+    'lang'  => 'Dil',
+    'langs' => ['az' => 'Azərbaycanca', 'en' => 'İngiliscə', 'ru' => 'Rusca'],
+    'breadcrumb' => 'Naviqasiya yolu',
+
+    'footer' => [
+        'tagline'      => 'Bitkilərin sağlam inkişafı və yüksək məhsuldarlıq üçün maye və suda həll olan gübrələr.',
+        'pages'        => 'Səhifələr',
+        'products'     => 'Məhsullar',
+        'contact'      => 'Əlaqə',
+        'all_products' => 'Bütün məhsullar',
+        'rights'       => 'Bütün hüquqlar qorunur',
+    ],
+
+    'cta_band' => [
+        'title' => 'Hansı məhsul sizə uyğundur?',
+        'text'  => 'Aqronomumuzla danışın — bitkiniz və torpağınız üçün doğru gübrəni və dozanı birlikdə seçək.',
+        'email' => 'E-poçt göndərin',
+    ],
+
+    'product' => [
+        'order'          => 'Sifariş / Məsləhət al',
+        'how_to'         => 'Tətbiq qaydası',
+        'sections'       => 'Səhifə bölmələri',
+        'features'       => 'Xüsusiyyətlər',
+        'npk'            => 'NPK tərkibi',
+        'micro'          => 'Mikroelementlər',
+        'nav_benefits'   => 'Üstünlüklər',
+        'nav_composition'=> 'Tərkib',
+        'nav_application'=> 'Tətbiq qaydası',
+        'nav_about'      => 'Ətraflı məlumat',
+        'benefits_title' => '%s bitkiniz üçün nə edir?',
+        'comp_title'     => 'Zəmanət verilən tərkib',
+        'comp_sub'       => 'Bütün dəyərlər kütlə faizi ilə (% w/w) göstərilib.',
+        'comp_element'   => 'Element',
+        'edta_legend'    => 'tamamilə EDTA ilə şelatlaşdırılmışdır.',
+        'ph_title'       => 'Şelatın stabil olduğu pH aralığı',
+        'ph_hint'        => 'Bu aralıqda mikroelement bitki üçün əlçatan qalır.',
+        'app_title'      => 'Bitkinizə görə doza və tətbiq',
+        'search_label'   => 'Bitki axtar',
+        'search_ph'      => 'Bitkinizi axtarın, məs. Pomidor',
+        'filter_label'   => 'Bitki qrupu',
+        'filter_all'     => 'Hamısı',
+        'dose'           => 'Doza / 100 l su',
+        'count'          => 'Tətbiq sayı',
+        'not_found'      => '<strong>Bu bitki siyahıda yoxdur.</strong> Aqronomumuzla əlaqə saxlayın — sizin bitkiniz üçün doza tövsiyə edək.',
+        'about_title'    => '%s haqqında',
+        'read_more'      => 'Ardını oxu',
+        'read_less'      => 'Qısalt',
+        'related_eyebrow'=> 'Digər məhsullar',
+        'related_title'  => 'Bunlar da maraqlı ola bilər',
+        'details'        => 'Ətraflı',
+    ],
+
+    'not_found' => [
+        'title' => 'Səhifə tapılmadı',
+        'text'  => 'Axtardığınız səhifə mövcud deyil və ya hələ hazırlanır.',
+        'back'  => 'Məhsullara qayıt',
+    ],
+];
